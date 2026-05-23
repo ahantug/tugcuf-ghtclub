@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fight Club | Gücünü Keşfet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS RENK PALETİ VE TEMEL AYARLAR */
+        :root {
+            --primary-orange: #FF6B00;
+            --dark-bg: #121212;
+            --card-bg: #1a1a1a;
+            --text-white: #FFFFFF;
+            --text-gray: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            overflow-x: hidden;
+            padding-top: 80px; /* Header'ın altında kalmaması için */
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .bg-black { background-color: #050505; }
+        .bg-dark-gray { background-color: var(--card-bg); }
+        .text-orange { color: var(--primary-orange); }
+
+        /* Grid Düzenleri */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        /* Başlık Stili */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .section-title span {
+            color: var(--primary-orange);
+        }
+
+        /* 1. NAVBAR (MENÜ) */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-orange);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        .logo span { color: var(--primary-orange); }
+
+        nav ul { display: flex; list-style: none; align-items: center; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        nav ul li a:hover { color: var(--primary-orange); }
+
+        .btn-nav {
+            background-color: var(--primary-orange);
+            padding: 10px 20px;
+            border-radius: 4px;
+            color: var(--text-white) !important;
+        }
+        .btn-nav:hover { background-color: #e05e00; }
+
+        /* 2. OTOMATİK KAYAN SLIDER */
+        .hero-slider {
+            height: 70vh;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slider-track {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            animation: slideAnimation 15s infinite ease-in-out;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .slide-content {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            max-width: 800px;
+        }
+
+        .slide-content h2 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: var(--text-white);
+            letter-spacing: 3px;
+        }
+
+        .slide-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: #ddd;
+        }
+
+        .btn-main {
+            background-color: transparent;
+            color: var(--primary-orange);
+            border: 2px solid var(--primary-orange);
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: 0.4s;
+        }
+        .btn-main:hover {
+            background-color: var(--primary-orange);
+            color: var(--text-white);
+            box-shadow: 0 0 15px var(--primary-orange);
+        }
+
+        @keyframes slideAnimation {
+            0%, 28% { transform: translateX(0); }
+            33%, 61% { transform: translateX(-33.33%); }
+            66%, 95% { transform: translateX(-66.66%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* 3. MİSYON VİZYON KARTLARI */
+        .card {
+            padding: 40px;
+            border-left: 5px solid var(--primary-orange);
+            border-radius: 4px;
+        }
+        .card h3 { font-size: 1.8rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .card p { color: var(--text-gray); line-height: 1.6; }
+
+        /* 4. BRANŞ KARTLARI */
+        .brans-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid #222;
+        }
+        .brans-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-orange);
+        }
+        .brans-img { height: 230px; }
+        .brans-info { padding: 25px; }
+        .brans-info h3 { margin-bottom: 15px; font-size: 1.5rem; color: var(--text-white); }
+        .brans-info p { color: var(--text-gray); font-size: 0.95rem; line-height: 1.5; margin-bottom: 20px; }
+        .brans-link {
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.2s;
+        }
+        .brans-link:hover { padding-left: 5px; }
+
+        /* 5. EĞİTMENLER */
+        .coach-card {
+            text-align: center;
+            background-color: #0a0a0a;
+            padding: 30px;
+            border-radius: 4px;
+            border: 1px solid #1a1a1a;
+        }
+        .coach-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 3px solid var(--primary-orange);
+        }
+        .coach-card h4 { font-size: 1.3rem; margin-bottom: 5px; }
+        .coach-card p { color: var(--primary-orange); font-size: 0.9rem; }
+
+        /* 6. RANDEVU FORMU */
+        .form-container { max-width: 600px; margin: 0 auto; }
+        .appointment-form .form-group { margin-bottom: 20px; }
+        .appointment-form input, .appointment-form select {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            color: var(--text-white);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        .appointment-form input:focus, .appointment-form select:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-orange);
+            border: none;
+            color: var(--text-white);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+        .btn-submit:hover { background-color: #e05e00; }
+
+        /* 7. FOOTER */
+        footer {
+            background-color: #050505;
+            padding: 30px 0;
+            border-top: 1px solid #202020;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-content p { color: var(--text-gray); }
+        .social-icons a {
+            color: var(--text-white);
+            font-size: 1.5rem;
+            margin-left: 20px;
+            transition: 0.3s;
+        }
+        .social-icons a:hover { color: var(--primary-orange); }
+
+        /* 8. SABİT WHATSAPP BUTONU */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 999;
+            transition: 0.3s;
+        }
+        .whatsapp-float i { font-size: 1.8rem; margin-right: 10px; }
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+            background-color: #20ba5a;
+        }
+
+        /* Mobil Uyumluluk Ayarları */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; }
+            nav ul li { margin: 5px 10px; }
+            .slide-content h2 { font-size: 2.5rem; }
+            .footer-content { flex-direction: column; gap: 15px; text-align: center; }
+            .whatsapp-float span { display: none; }
+            .whatsapp-float { padding: 15px; border-radius: 50%; }
+            .whatsapp-float i { margin-right: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">FIGHT<span>CLUB</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#anasayfa">Anasayfa</a></li>
+                    <li><a href="#branslar">Branşlar</a></li>
+                    <li><a href="#kurumsal">Hakkımızda</a></li>
+                    <li><a href="#egitmenler">Eğitmenler</a></li>
+                    <li><a href="#randevu" class="btn-nav">Ücretsiz Randevu</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="anasayfa" class="hero-slider">
+        <div class="slider-track">
+            <div class="slide" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?q=80&w=1200') no-repeat center/cover;">
+                <div class="slide-content">
+                    <h2>BOKS</h2>
+                    <p>Hız, strateji ve yüksek kondisyon. Ringde sınırlarını zorla.</p>
+                    <a href="#randevu" class="btn-main">Hemen Başla</a>
+                </div>
+            </div>
+            <div class="slide" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=1200') no-repeat center/cover;">
+                <div class="slide-content">
+                    <h2>KICKBOKS</h2>
+                    <p>Güçlü tekmeler, hızlı kombinasyonlar. Tam vücut antrenmanı.</p>
+                    <a href="#randevu" class="btn-main">Ücretsiz Dene</a>
+                </div>
+            </div>
+            <div class="slide" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1517438476312-10d79c07750d?q=80&w=1200') no-repeat center/cover;">
+                <div class="slide-content">
+                    <h2>MUAY THAI</h2>
+                    <p>Sekiz uzvun sanatı. Dirsek, diz, tekme ve yumruğun mükemmel uyumu.</p>
+                    <a href="#randevu" class="btn-main">Randevu Al</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kurumsal" class="section-padding content-section">
+        <div class="container grid-2">
+            <div class="card bg-dark-gray">
+                <h3><i class="fas fa-bullseye text-orange"></i> Misyonumuz</h3>
+                <p>Her yaştan ve her seviyeden sporcuya, dövüş sporlarının disiplinini, özgüvenini ve fiziksel gücünü en doğru tekniklerle ve güvenli bir ortamda aşılamak; sağlıklı bir yaşam tarzı sunmaktır.</p>
+            </div>
+            <div class="card bg-dark-gray">
+                <h3><i class="fas fa-eye text-orange"></i> Vizyonumuz</h3>
+                <p>Modern eğitim altyapımız ve şampiyon eğitmen kadromuzla, Türkiye genelinde dövüş sporlarında öncü, uluslararası standartlarda başarılı sporcular yetiştiren lider bir marka olmak.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="branslar" class="section-padding bg-black">
+        <div class="container">
+            <h2 class="section-title">EĞİTİM <span>BRANŞLARIMIZ</span></h2>
+            <div class="grid-3">
+                <div class="brans-card">
+                    <div class="brans-img" style="background: url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?q=80&w=400') center/cover;"></div>
+                    <div class="brans-info">
+                        <h3>Boks</h3>
+                        <p>Yumruk teknikleri, ayak oyunları ve savunma stratejileri ile kardiyo kapasitenizi zirveye çıkarın.</p>
+                        <a href="#randevu" class="brans-link">Detaylı Bilgi & Kayıt <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="brans-card">
+                    <div class="brans-img" style="background: url('https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=400') center/cover;"></div>
+                    <div class="brans-info">
+                        <h3>Kickboks</h3>
+                        <p>Yumruk ve tekme kombinasyonlarıyla hem stres atın hem de yağ yakımını maksimuma ulaştırın.</p>
+                        <a href="#randevu" class="brans-link">Detaylı Bilgi & Kayıt <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="brans-card">
+                    <div class="brans-img" style="background: url('https://images.unsplash.com/photo-1517438476312-10d79c07750d?q=80&w=400') center/cover;"></div>
+                    <div class="brans-info">
+                        <h3>Muay Thai</h3>
+                        <p>Geleneksel Tayland boksu ile diz, dirsek ve klinik (clinch) tekniklerinde uzmanlaşın.</p>
+                        <a href="#randevu" class="brans-link">Detaylı Bilgi & Kayıt <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="egitmenler" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">UZMAN <span>KADROMUZ</span></h2>
+            <div class="grid-3">
+                <div class="coach-card">
+                    <div class="coach-img" style="background: url('https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=300') center/cover;"></div>
+                    <h4>Ahmet Tuğcu</h4>
+                    <p>Baş Antrenör / MMA & Muay Thai</p>
+                </div>
+                <div class="coach-card">
+                    <div class="coach-img" style="background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=300') center/cover;"></div>
+                    <h4>Can Yılmaz</h4>
+                    <p>Boks Antrenörü</p>
+                </div>
+                <div class="coach-card">
+                    <div class="coach-img" style="background: url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=300') center/cover;"></div>
+                    <h4>Murat Kaya</h4>
+                    <p>Kickboks Antrenörü</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="randevu" class="section-padding bg-black">
+        <div class="container form-container">
+            <h2 class="section-title">ÜCRETSİZ <span>İLK DERSE KATIL</span></h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #ccc;">Formu doldurarak ücretsiz deneme dersi için yerini ayırtabilirsin.</p>
+            <form action="#" method="POST" class="appointment-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Adınız Soyadınız" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Telefon Numaranız" required>
+                </div>
+                <div class="form-group">
+                    <select required>
+                        <option value="" disabled selected>Branş Seçiniz</option>
+                        <option value="boks">Boks</option>
+                        <option value="kickboks">Kickboks</option>
+                        <option value="muaythai">Muay Thai</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Randevumu Oluştur</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 Fight Club. Tüm Hakları Saklıdır.</p>
+            <div class="social-icons">
+                <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/905000000000?text=Merhaba,%20ücretsiz%20deneme%20dersi%20hakkında%20bilgi%20almak%20istiyorum." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span>Bizimle Konuşun</span>
+    </a>
+
+</body>
+</html>
